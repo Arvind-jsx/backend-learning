@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+    <div class="main">
+        <form class="form" action="/create" method="POST">
+            <input type="text" placeholder="Title" name="title">
+            <textarea name="details" resize-none placeholder="Write Details"> </textarea>
+            <button type="submit">Create Task</button>
+        </form>
+        <div class="tasks">
+
+            <% if (files.length> 0) { %>
+                <% files.forEach((val)=> { %>
+                    <div class="task">
+                        <h1>
+                            <%= val.split("-").join(" ").split(".txt")[0] %>
+                        </h1>
+                        <a href="/file/<%= val %>">See More</a>
+                        <form action="/delete/<%= val %>" method="POST" style="display: inline;">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </div>
+                    <% }) %>
+                        <% } else { %>
+                            <h1>No Tasks Found</h1>
+                            <% } %>
+
+        </div>
+    </div>
+    <script src="/js/index.js"></script>
+</body>
+
+</html>
